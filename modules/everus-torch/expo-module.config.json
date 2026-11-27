@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["EverusTorchModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.everustorch.EverusTorchModule"]
+  }
+}

@@ -1,42 +1,435 @@
 {
   "expo": {
-    "name": "everus",
+    "name": "EverUs",
     "slug": "everus",
-    "version": "1.0.0",
+    "version": "1.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "everus",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.fordytechsolutions.everus",
+      "buildNumber": "20",
+      "appleTeamId": "M225MU29H3",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "supportsTablet": true,
+      "requireFullScreen": false,
+      "usesIcloudStorage": true,
+      "infoPlist": {
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationPortraitUpsideDown",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "NSUbiquitousContainers": {
+          "iCloud.com.fordytechsolutions.everus": {
+            "NSUbiquitousContainerIsDocumentScopePublic": false,
+            "NSUbiquitousContainerName": "EverUs",
+            "NSUbiquitousContainerSupportedFolderLevels": "None"
+          }
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#713B4C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": true,
+      "package": "com.fordytechsolutions.everus"
     },
     "web": {
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "./plugins/with-sentry-upload-switch.js",
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "organization": "fordytech-solutions",
+          "project": "everus"
+        }
+      ],
       "expo-router",
+      "expo-document-picker",
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./assets/fonts/Inter_300Light.ttf",
+              "./assets/fonts/Inter_400Regular.ttf",
+              "./assets/fonts/Inter_500Medium.ttf",
+              "./assets/fonts/Inter_600SemiBold.ttf",
+              "./assets/fonts/Inter_700Bold.ttf",
+              "./assets/fonts/Inter_800ExtraBold.ttf",
+              "./assets/fonts/PlayfairDisplay_400Regular.ttf",
+              "./assets/fonts/PlayfairDisplay_400Regular_Italic.ttf",
+              "./assets/fonts/PlayfairDisplay_500Medium.ttf",
+              "./assets/fonts/PlayfairDisplay_600SemiBold.ttf",
+              "./assets/fonts/PlayfairDisplay_600SemiBold_Italic.ttf",
+              "./assets/fonts/PlayfairDisplay_700Bold.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Inter",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/Inter_300Light.ttf",
+                    "weight": 300
+                  },
+                  {
+                    "path": "./assets/fonts/Inter_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/Inter_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/Inter_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./assets/fonts/Inter_700Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./assets/fonts/Inter_800ExtraBold.ttf",
+                    "weight": 800
+                  }
+                ]
+              },
+              {
+                "fontFamily": "PlayfairDisplay",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/PlayfairDisplay_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/PlayfairDisplay_400Regular_Italic.ttf",
+                    "weight": 400,
+                    "style": "italic"
+                  },
+                  {
+                    "path": "./assets/fonts/PlayfairDisplay_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/PlayfairDisplay_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./assets/fonts/PlayfairDisplay_600SemiBold_Italic.ttf",
+                    "weight": 600,
+                    "style": "italic"
+                  },
+                  {
+                    "path": "./assets/fonts/PlayfairDisplay_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "image": "./assets/images/logo-splash.png",
+          "imageWidth": 150,
+          "resizeMode": "contain",
+          "backgroundColor": "#FAF7F2",
+          "dark": {
+            "image": "./assets/images/logo-splash-dark.png",
+            "backgroundColor": "#19171C"
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ],
+      "./plugins/with-release-signing.js",
+      "./plugins/with-gradle-memory.js",
+      [
+        "expo-sqlite",
+        {}
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "EverUs uses the camera to scan your partner's code and to take photos for your shared story.",
+          "microphonePermission": "EverUs uses the microphone to record videos for your shared story.",
+          "recordAudioAndroid": true,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "EverUs lets you choose photos and videos for your shared story, notes and capsules.",
+          "cameraPermission": "EverUs uses the camera to take photos for your shared story.",
+          "microphonePermission": "EverUs uses the microphone to record videos for your shared story."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "EverUs uses the microphone to record voice notes for your partner."
+        }
+      ],
+      "expo-video",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "EverUs adds the dates you plan together to your calendar.",
+          "remindersPermission": "EverUs adds the dates you plan together to your reminders."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "EverUs uses Face ID to keep your private journal private."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#713B4C"
+        }
+      ],
+      "expo-secure-store",
+      "expo-localization",
+      "expo-web-browser",
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.fordytechsolutions.everus.widgets",
+          "groupIdentifier": "group.com.fordytechsolutions.everus",
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "EverUsDays",
+              "displayName": "Days together",
+              "description": "Your days together, counted.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsAnniversary",
+              "displayName": "Next anniversary",
+              "description": "The countdown to your next anniversary.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsPhoto",
+              "displayName": "Couple photo",
+              "description": "Your cover photo on your Home Screen.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "systemLarge"
+                ],
+                "contentMarginsDisabled": true,
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "minWidth": 180,
+                "minHeight": 110,
+                "targetCellWidth": 3,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsQuestion",
+              "displayName": "Today's question",
+              "description": "Today's question for the two of you.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsLamp",
+              "displayName": "Heart lamp",
+              "description": "Touch it to send a heart. It glows when one is waiting for you.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryCircular"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsActions",
+              "displayName": "Quick actions",
+              "description": "Send a heart, write a note, answer the question or add a memory in one tap.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsPlan",
+              "displayName": "Next plan",
+              "description": "Your next planned date, counted down.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryRectangular"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsNotes",
+              "displayName": "Love notes",
+              "description": "How many love notes are waiting for you.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryCircular"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            },
+            {
+              "name": "EverUsVisit",
+              "displayName": "Next visit",
+              "description": "Days until you're together again, on your Home Screen and Lock Screen.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "./src/features/widgets/everus-widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "initialLayout": "./src/features/widgets/everus-widgets.android.tsx"
+              }
+            }
+          ]
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "com.fordytechsolutions.everus.widgets",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.fordytechsolutions.everus"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "24f5eb54-d9d4-4935-83d9-9855c6e30475"
+      }
+    },
+    "owner": "itsmefordyfy"
   }
 }

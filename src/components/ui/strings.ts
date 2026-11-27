@@ -1,0 +1,58 @@
+import type { AccentName } from '@/constants/theme';
+
+/** The words the shared components say themselves (English only). Feature words live in each feature's strings. */
+export const UI_STRINGS = {
+  back: 'Back',
+  close: 'Close',
+  cancel: 'Cancel',
+  done: 'Done',
+  remove: 'Remove',
+  confirm: 'OK',
+  hour: 'Hour',
+  minute: 'Minute',
+  amPm: 'AM or PM',
+  somethingWrong: 'Something went wrong',
+  dataSafe: 'Your memories are safe on this phone. Try again in a moment.',
+  tryAgain: 'Try again',
+  currency: { title: 'Currency', search: 'Search by name or code', close: 'Close', none: 'No currency matches that.' },
+  showMore: (left: number) => `Show more (${left} left)`,
+  loading: 'Loading',
+  /** Read out on a button that opens the paywall (it shows a small lock). */
+  lockedHint: 'Part of EverUs Pro',
+  reorder: 'Reorder',
+  reorderHint: 'Drag, or swipe up or down to move',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  position: (index: number, count: number) => `Position ${index} of ${count}`,
+  appearance: 'Appearance',
+  appearanceSystem: 'System',
+  appearanceLight: 'Light',
+  appearanceDark: 'Dark',
+  themeColor: 'Theme color',
+  locked: 'Locked',
+  sharing: {
+    label: 'Who can see this',
+    shared: (partner: string | null) => (partner ? `Shared with ${partner}` : 'Shared'),
+    mine: 'Only me',
+    sharedHint: (partner: string | null) => (partner ? `${partner} sees it as soon as you save.` : 'On this phone for now. It will be shared when you connect with your partner.'),
+    mineHint: 'Stays on this phone. Your partner never sees it, and it is still in your backup.',
+    locked: () => 'Only the person who added this can change who sees it.',
+    badge: 'Only me',
+    badgeLabel: 'Private: only you can see this',
+  },
+  /** The five tabs' names: shown under the icons on Android, read by screen readers on both. */
+  tabs: {
+    home: 'Home',
+    story: 'Our Story',
+    connect: 'Connect',
+    plans: 'Plans',
+    us: 'Us',
+  },
+  accents: {
+    rose: 'Rose',
+    lavender: 'Lavender',
+    ocean: 'Ocean',
+    sunset: 'Sunset',
+    sage: 'Sage',
+  } satisfies Record<AccentName, string>,
+} as const;

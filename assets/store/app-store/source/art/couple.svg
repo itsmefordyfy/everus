@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 190 900 450" width="900" height="450">
+  <!-- Mia and Leo (the demo couple), leaning together; drawn for the store art, same style as assets/demo/portrait-src -->
+  <g transform="translate(40 130) rotate(7 300 470) scale(0.92)">
+    <path d="M168 270C150 140 230 78 300 78C382 78 452 140 432 270L452 430C400 478 200 478 148 430Z" fill="#3a2320"/>
+    <path d="M60 640C70 500 150 458 300 458C450 458 530 500 540 640Z" fill="#8b3f55"/>
+    <path d="M262 395L338 395L346 470C322 498 278 498 254 470Z" fill="#e6b08c"/>
+    <path d="M236 458C262 492 338 492 364 458C340 506 260 506 236 458Z" fill="#f6dfe3" opacity=".9"/>
+    <ellipse cx="300" cy="288" rx="98" ry="112" fill="#f2c8a6"/>
+    <path d="M200 272C204 190 250 158 305 158C362 158 400 200 400 272C372 226 336 206 292 202C252 214 224 240 200 272Z" fill="#3a2320"/>
+    <path d="M198 262C188 330 194 386 214 428L232 422C220 366 212 316 214 262Z" fill="#3a2320"/>
+    <path d="M402 262C412 330 406 386 386 428L368 422C380 366 388 316 386 262Z" fill="#3a2320"/>
+    <path d="M238 278Q258 266 278 274M322 274Q342 266 362 278" stroke="#3a2320" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="258" cy="302" rx="11" ry="7.5" fill="#2b1d1b"/><ellipse cx="342" cy="302" rx="11" ry="7.5" fill="#2b1d1b"/>
+    <circle cx="261" cy="299" r="2.6" fill="#fff"/><circle cx="345" cy="299" r="2.6" fill="#fff"/>
+    <path d="M300 308Q293 336 304 342" stroke="#d9a07f" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M268 357Q300 388 332 357" stroke="#b5524c" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="248" cy="340" r="18" fill="#f08f8f" opacity=".4"/><circle cx="352" cy="340" r="18" fill="#f08f8f" opacity=".4"/>
+  </g>
+  <g transform="translate(300 118) rotate(-7 300 470) scale(0.92)">
+    <path d="M50 640C60 500 150 460 300 460C450 460 540 500 550 640Z" fill="#2e3d5c"/>
+    <path d="M260 392L340 392L344 468L300 508L256 468Z" fill="#d49a76"/>
+    <path d="M252 460L300 524L348 460L330 452L300 492L270 452Z" fill="#f3efe9"/>
+    <ellipse cx="200" cy="302" rx="14" ry="25" fill="#d49a74"/><ellipse cx="400" cy="302" rx="14" ry="25" fill="#d49a74"/>
+    <ellipse cx="300" cy="288" rx="100" ry="116" fill="#e0aa84"/>
+    <path d="M205 312C212 392 252 408 300 408C348 408 388 392 395 312C380 348 350 368 300 368C250 368 220 348 205 312Z" fill="#4a2e22" opacity=".28"/>
+    <path d="M198 278C188 172 250 124 306 124C376 124 414 176 402 278C396 238 384 208 360 192C330 206 270 202 236 192C214 216 204 246 198 278Z" fill="#1f1816"/>
+    <path d="M232 274Q258 260 284 270M316 270Q342 260 368 274" stroke="#1f1816" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="258" cy="300" rx="11" ry="7.5" fill="#241a18"/><ellipse cx="342" cy="300" rx="11" ry="7.5" fill="#241a18"/>
+    <circle cx="261" cy="297" r="2.6" fill="#fff"/><circle cx="345" cy="297" r="2.6" fill="#fff"/>
+    <path d="M300 306Q292 338 306 344" stroke="#c48a66" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M266 358Q300 386 334 358" stroke="#9a4a40" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="236" cy="336" r="16" fill="#e98a7e" opacity=".3"/><circle cx="364" cy="336" r="16" fill="#e98a7e" opacity=".3"/>
+  </g>
+</svg>

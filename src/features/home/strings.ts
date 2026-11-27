@@ -1,0 +1,127 @@
+import { ordinal } from '@/features/milestones';
+
+const plural = (count: number, one: string, many: string) => `${count.toLocaleString()} ${count === 1 ? one : many}`;
+
+/** Every word Home shows (English only). */
+export const HOME_STRINGS = {
+  /** Fallback names before onboarding stored them. */
+  you: 'You',
+  partnerFallback: 'Your partner',
+  header: {
+    addPhoto: 'Add a photo of you two',
+    changePhoto: 'Change the cover photo',
+    choosePhoto: 'Choose a photo',
+    takePhoto: 'Take a photo',
+    removePhoto: 'Remove the cover photo',
+    photoFailed: 'That photo could not be saved. Try another one.',
+    coverLabel: (names: string) => `Cover photo of ${names}`,
+    milestones: 'Milestones',
+  },
+  counter: {
+    eyebrow: 'Together for',
+    years: (count: number) => (count === 1 ? 'year' : 'years'),
+    months: (count: number) => (count === 1 ? 'month' : 'months'),
+    days: (count: number) => (count === 1 ? 'day' : 'days'),
+    totalDays: (count: number) => plural(count, 'day', 'days'),
+    andTime: 'and',
+    since: (date: string) => `since ${date}`,
+    firstDay: 'Day one. Every story starts somewhere.',
+    accessibility: (years: number, months: number, days: number, total: number) =>
+      `Together for ${plural(years, 'year', 'years')}, ${plural(months, 'month', 'months')} and ${plural(days, 'day', 'days')}: ${plural(total, 'day', 'days')} in all.`,
+    tickerAccessibility: 'Time together today, counting',
+    noDate: {
+      title: 'When did your story begin?',
+      message: 'Set the day you got together and EverUs counts every day since, and every anniversary ahead.',
+      label: 'The day it began',
+      placeholder: 'Pick the day',
+      saveFailed: 'Could not save the date. Try again.',
+    },
+  },
+  anniversary: {
+    eyebrow: 'Next anniversary',
+    yours: (years: number) => `Your ${ordinal(years)} anniversary`,
+    countdown: (inDays: number) => (inDays === 1 ? 'Tomorrow' : `in ${plural(inDays, 'day', 'days')}`),
+    todayTitle: (years: number) => `Happy ${ordinal(years)} anniversary`,
+    todayMessage: (years: number) => `${plural(years, 'year', 'years')} of you two. Today is for celebrating.`,
+    comingUp: 'Coming up',
+    seeAll: 'Milestones',
+    eventToday: 'Today',
+    eventIn: (inDays: number) => (inDays === 1 ? 'Tomorrow' : `in ${plural(inDays, 'day', 'days')}`),
+  },
+  nudge: {
+    partnerAnsweredMineMissing: (name: string) => `${name} answered today’s question. Your turn.`,
+    bothAnswered: (name: string) => `You both answered. See what ${name} said.`,
+    newMemory: (name: string, title: string) => `${name} added a memory: “${title}”`,
+    newPlan: (name: string, title: string) => `${name} has an idea for you two: “${title}”`,
+  },
+  question: {
+    eyebrow: 'Today’s question',
+    answer: 'Answer',
+    seeAnswers: 'See answers',
+    open: 'Open',
+    partnerAnswered: (partner: string) => `${partner} answered — your turn.`,
+    unanswered: (partner: string | null) => (partner ? `Answer it, then see what ${partner} said.` : 'Answer it now; your partner can answer once you’re connected.'),
+    waiting: (partner: string) => `You answered. Waiting for ${partner}.`,
+    waitingSolo: 'You answered. Connect with your partner to see theirs.',
+    both: (partner: string) => `You and ${partner} both answered.`,
+  },
+  featured: {
+    title: 'A memory to keep',
+    favorite: 'Favorite',
+    open: (title: string) => `Open memory: ${title}`,
+  },
+  plans: {
+    title: 'Upcoming plans',
+    seeAll: 'See all',
+    none: 'Nothing planned yet.',
+    planOne: 'Plan a date',
+  },
+  recent: {
+    title: 'Recent memories',
+    seeAll: 'See all',
+  },
+  quick: {
+    title: 'Quick actions',
+    // One word each, so every tile's name is a single line (the full words are the spoken labels below).
+    memory: 'Memory',
+    memoryLabel: 'Add a memory',
+    question: 'Question',
+    questionLabel: 'Today’s question',
+    plan: 'Plan a date',
+    note: 'Note',
+    noteLabel: 'Write a love note',
+    money: 'Money',
+    moneyLabel: 'Open budgets and savings',
+    evy: 'Ask Evy',
+    evyLabel: 'Ask Evy, your companion',
+    more: 'More',
+    moreLabel: 'More shortcuts',
+  },
+  /** The More sheet behind the last shortcut tile: everything else worth one tap from Home. */
+  more: {
+    title: 'More shortcuts',
+    plan: 'Plan a date',
+    ideas: 'Date ideas',
+    money: 'Budgets and savings',
+    openWhen: 'Open-when letters',
+    capsules: 'Time capsules',
+    milestones: 'Milestones',
+    distance: 'Long distance',
+  },
+  invite: {
+    title: 'Invite your partner',
+    message: 'EverUs is made for two. Show your code, or scan theirs, and your story becomes one you share.',
+    action: 'Connect with your partner',
+  },
+  firstRun: {
+    title: 'Your story starts here',
+    message: 'A few quiet places to begin. Nothing to rush.',
+    memory: 'Keep your first memory',
+    memoryHint: 'A photo, a day, a few words.',
+    plan: 'Plan something together',
+    planHint: 'A date night, a trip, a someday.',
+    question: 'Answer today’s question',
+    questionHint: 'Answer apart, then reveal together.',
+  },
+  error: 'Home couldn’t load. Your memories are safe on this phone.',
+};

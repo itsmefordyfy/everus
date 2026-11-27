@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- App Store screenshots for iPhone, iPad and the iPhone Duo. Open as screenshots.html?set=iphone&id=01 in a window of
+     the export size (render.py: iPhone 1206 × 2622, 1179 × 2556, 1320 × 2868; iPad 2048 × 2732, 2064 × 2752; Duo 2007 × 2853).
+     Each set shows that device's own capture of the same screen, with the same headline and line. -->
+<link rel="stylesheet" href="kit.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<script>
+const params = new URLSearchParams(location.search);
+const SET = params.get('set') ?? 'iphone';
+const id = params.get('id') ?? '01';
+const H = canvasHeight();
+
+// Cards shown larger, as boxes in the iPhone 18 Pro Max captures (1320 × 2868). The iPad and Duo slides reuse them:
+// they are the same cards, drawn by the same app.
+const CARDS = {
+  together: ['home-v2', [48, 1268, 1272, 2012]],
+  pastQuestion: ['question', [44, 1440, 1276, 2185]],
+  letter: ['letter', [40, 380, 1280, 1170]],
+  idea: ['ideas', [56, 930, 1264, 1815]],
+  capsule: ['capsules', [44, 368, 1276, 968]],
+  // 2026-11-25, EverUs 1.1's Pro features, from the demo couple's v2 captures (iPhone 18 Pro Max, 1320 × 2868).
+  // 2026-11-25 (v3): the redesigned Memory map, Santorini picked: the pins and the photo card under them.
+  memoryMap: ['memory-map-v3', [44, 1130, 1276, 2790], [44, 1850, 1276, 2790]],
+  sealedLetter: ['envelope-arrival-v2', [150, 1215, 1166, 1865]],
+  heartLamp: ['lamp-style-v2', [44, 330, 1276, 1200]],
+  yearInLove: ['recap-top-v2', [49, 677, 1268, 1456]],
+  visitPlan: ['visit-planner-v2', [49, 1094, 1268, 1723]],
+};
+// Screens re-captured on 2026-11-25 (the Love notes inbox lost its Pulse card, Plans' dates moved a day, Our Story gained the map button, Connect gained the
+// letters hub and the heart lamp card, Home gained the lamp button): the iPhone and iPad sets use these (the iPad's are in captures/ipad/); the Duo set keeps its older ones.
+const RECAPTURED = { home: 'home-v2', notes: 'notes-v2', story: 'story-v2', connect: 'connect-v2', plans: 'plans-v2' };
+
+// 2026-11-25 (owner: "make 10 screenshots"): ten slides again, Connect, Open when and the Private space back in. Every slide shows its
+// screens alone: no zoomed cards on any slide and no Evy beside the device on 05, at the owner's request (CARDS and zoom() are kept, unused).
+// Captures are the demo couple (Mia and Leo).
+const SHOTS = {
+  '01': { headline: 'Two People. <em>One Story.</em>', support: 'Your days together, the moments you keep and the ones still ahead.', capture: 'home' },
+  '02': { headline: 'Every Memory, <em>Kept Together</em>', support: 'Photos, places and the day it happened, pinned on a shared map.', capture: 'story' },
+  '03': { headline: 'A Heart Lamp <em>for Two</em>', support: 'Touch the heart, and their lamp lights up and buzzes, wherever they are.', capture: 'lamp' },
+  '04': { headline: 'Love Notes, <em>Any Day</em>', support: 'Letters on lovely stationery, sealed with your own colour and monogram.', capture: 'notes' },
+  '05': { headline: 'Meet Evy, <em>Your Companion</em>', support: 'Date ideas, the right words for a message, and a kind ear.', capture: 'evy' },
+  '06': { headline: 'Plan Dates <em>You’ll Both Love</em>', support: 'Date ideas, a shared calendar and visits to plan when you’re apart.', capture: 'plans' },
+  '07': { headline: 'Play, Grow and <em>Stay Close</em>', support: 'Quizzes, challenges and a question a day to answer together.', capture: 'connect' },
+  '08': { headline: 'Never Miss <em>a Milestone</em>', support: 'Anniversaries and milestones on both phones, and a Year in Love to look back on.', capture: 'milestones' },
+  '09': { headline: 'Connect <em>in Seconds</em>', support: 'Scan each other’s QR code to pair your phones. No account needed.', capture: 'connect-qr' },
+  '10': { headline: 'A Private Space, <em>Just for You</em>', support: 'Your journal and mood stay on your phone, never shared.', capture: 'private' },
+};
+// The iPhone Duo set is landscape (2853 × 2007) like Ulamin's: the headline, then the opened display, screens only (no zoomed card,
+// no Evy, no fold line). Shorter lines so each fits on one row.
+const DUO_SUPPORT = {
+  '01': 'Your days together, the moments you keep and the ones still ahead.',
+  '02': 'Photos, places and the day it happened, kept together.',
+  '03': 'Touch the heart, and their lamp lights up and buzzes, wherever they are.',
+  '04': 'Letters on lovely stationery, sealed with your own colour.',
+  '05': 'Date ideas, the right words for a message, and a kind ear.',
+  '06': 'Date ideas, a shared calendar and visits to plan when you’re apart.',
+  '07': 'Quizzes, challenges and a question a day to answer together.',
+  '08': 'Anniversaries and milestones on both phones, so you never miss one.',
+  '09': 'Scan each other’s QR code to pair your phones. No account needed.',
+  '10': 'Your journal and mood stay on your phone, never shared.',
+};
+const shot = SHOTS[id];
+// 2026-11-25 (v4): every iPhone screen retaken on the iPhone 18 Pro Max with the demo couple's real profile photos (Unsplash portraits).
+// lamp-v4: the heart lamp lit (lilac). connect-qr-v4: Connect → My code, taken with demo data off and a sample invite (no server call).
+const IPHONE_V4 = ['home', 'story', 'lamp', 'notes', 'evy', 'plans', 'connect', 'milestones', 'connect-qr', 'private'];
+const capture = IPHONE_V4.includes(shot.capture) ? `${shot.capture}-v4` : SET !== 'duo' ? (RECAPTURED[shot.capture] ?? shot.capture) : shot.capture;
+const card = shot.card ? CARDS[shot.card] : null;
+// A card `width` rem wide, centered on x, its bottom `above` rem over the canvas's.
+const zoom = ({ x = 50, width, above, maxHeight = Infinity }) => {
+  // A card may carry a second box, a wider crop, for the Duo (its room under the device is short and wide).
+  const [capture, phoneBox, duoBox] = card;
+  const box = SET === 'duo' && duoBox ? duoBox : phoneBox;
+  const aspect = (box[3] - box[1]) / (box[2] - box[0]);
+  const w = Math.min(width, maxHeight / aspect);
+  callout('iphone', capture, box, { x: x - w / 2, y: H - above - w * aspect, width: w, radius: w * 0.045 });
+};
+
+if (SET === 'iphone') {
+  // Like Bubblie's set (owner, 2026-11-25): the headline and one line, then the screen in a large phone. No cards or Evy.
+  // The hearts mark alone sits centred on top, as Pawfetti's paw (owner, 2026-11-25).
+  glow(50, 16, 120);
+  const logo = el('img', 'abs', { left: '46rem', top: '3.8rem', width: '8rem', height: 'auto' });
+  logo.src = '../art/everus-mark.svg';
+  text({ x: 3, width: 94, y: 12.6, headline: shot.headline, headlineSize: 6.7, support: shot.support, supportSize: 3.6, gap: 1.6 });
+  const width = 79;
+  const y = H - 4 - deviceHeight('iphone', width);
+  device('iphone', capture, { y, width });
+} else if (SET === 'ipad') {
+  // The iPhone set's look (owner, 2026-11-25): the hearts mark alone on top, the headline on one line, the line under it,
+  // then the iPad's own capture (captures/ipad/*-v4, iPad Pro 13-inch M5) in a large case. No cards or Evy.
+  glow(50, 12, 90);
+  const logo = el('img', 'abs', { left: '47.3rem', top: '2.6rem', width: '5.4rem', height: 'auto' });
+  logo.src = '../art/everus-mark.svg';
+  text({ x: 6, width: 88, y: 8.4, headline: shot.headline, headlineSize: 4.7, support: shot.support, supportSize: 2.2, gap: 1.1 });
+  const width = 76;
+  const y = H - 3.5 - deviceHeight('ipad', width);
+  device('ipad', capture, { y, width });
+} else {
+  // The Duo opened flat, as Ulamin's set: the hearts mark, the words across the top, the display below (captures/duo/*-v4,
+  // retaken 2026-11-25 with the real photos while DeviceHub held the Duo open).
+  glow(50, 14, 120);
+  const logo = el('img', 'abs', { left: '48.2rem', top: '2.2rem', width: '3.6rem', height: 'auto' });
+  logo.src = '../art/everus-mark.svg';
+  text({ x: 5, width: 90, y: 6.6, headline: shot.headline, headlineSize: 5.2, support: DUO_SUPPORT[id], supportSize: 2.1, gap: 1 });
+  const width = 66;
+  const height = deviceHeight('duo', width);
+  device('duo', capture, { y: H - 3.4 - height, width });
+}
+ready();
+</script>
+</body>
+</html>

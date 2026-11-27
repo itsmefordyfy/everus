@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The Apple Watch app in a drawn watch, with the iPhone set's headline layout. Open as screenshots-watch.html?id=01 in a
+     window of the export size (render.py: 1206 × 2622, 1179 × 2556, 1320 × 2868). Marketing images for the iPhone slots,
+     the website and ads: App Store Connect's Apple Watch slot takes only the raw 416 × 496 captures. The watch is drawn,
+     not Apple's product bezel (swap in the bezel from Apple's Design Resources for the real one). -->
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* An Apple Watch: --w is the case's width. Screen 416 × 496 in a 5.5% bezel; a blush band runs off both ends. */
+  .wt { position: absolute; width: var(--w); height: calc(var(--w) * 1.171); }
+  .wt .band { position: absolute; left: 50%; width: calc(var(--w) * 0.7); transform: translateX(-50%); background:
+      repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 calc(var(--w) * 0.058), rgba(113, 59, 76, 0.07) calc(var(--w) * 0.058) calc(var(--w) * 0.064)),
+      linear-gradient(90deg, #d9b7bf 0%, #efdde1 18%, #f6ebed 50%, #efdde1 82%, #d9b7bf 100%); box-shadow: inset 0 0 calc(var(--w) * 0.04) rgba(113, 59, 76, 0.22); }
+  .wt .band-top { bottom: 56%; height: calc(var(--w) * 0.5); -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 100%); mask-image: linear-gradient(0deg, #000 30%, transparent 100%); }
+  .wt .band-bottom { top: 56%; height: calc(var(--w) * 1.6); -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%); }
+  .wt .case { position: absolute; inset: 0; padding: calc(var(--w) * 0.055); border-radius: calc(var(--w) * 0.27); background: #0b0a0c; z-index: 2;
+    box-shadow: 0 0 0 calc(var(--w) * 0.012) #e2d9db, 0 0 0 calc(var(--w) * 0.022) #9d9196, 0 calc(var(--w) * 0.06) calc(var(--w) * 0.16) rgba(74, 30, 44, 0.32), 0 calc(var(--w) * 0.015) calc(var(--w) * 0.04) rgba(74, 30, 44, 0.24); }
+  .wt .screen { width: 100%; height: 100%; border-radius: calc(var(--w) * 0.16); overflow: hidden; background: #000; }
+  .wt .screen img { display: block; width: 100%; height: 100%; }
+  .wt .crown { position: absolute; right: calc(var(--w) * -0.045); top: 24%; width: calc(var(--w) * 0.06); height: calc(var(--w) * 0.19); border-radius: calc(var(--w) * 0.02); z-index: 1;
+    background: repeating-linear-gradient(180deg, #9d9196 0 calc(var(--w) * 0.012), #d8d0d2 calc(var(--w) * 0.012) calc(var(--w) * 0.024)); }
+  .wt .side { position: absolute; right: calc(var(--w) * -0.03); top: 52%; width: calc(var(--w) * 0.04); height: calc(var(--w) * 0.12); border-radius: calc(var(--w) * 0.015); background: #b4aaae; z-index: 1; }
+</style>
+<script src="kit.js"></script>
+</head>
+<body>
+<script>
+const H = canvasHeight();
+
+/** An Apple Watch, `width` rem wide (the case), centered on x, its case top at y rem. */
+function watch(capture, { x = 50, y, width }) {
+  const node = el('div', 'wt', { left: `${x - width / 2}rem`, top: `${y}rem`, zIndex: 3 });
+  node.style.setProperty('--w', `${width}rem`);
+  node.innerHTML = `<div class="band band-top"></div><div class="band band-bottom"></div><div class="crown"></div><div class="side"></div><div class="case"><div class="screen"><img src="../captures/watch/${capture}.png" alt=""></div></div>`;
+  return node;
+}
+
+// Six, as Pawfetti's Watch set: the Watch app's own screens (Series 12 simulator, 416 × 496, the demo couple), one of them in
+// front of the iPhone to show where a note lands. The Watch app is the same for Free and Pro, so no plan line.
+const SHOTS = {
+  '01': { headline: 'Your Days Together, <em>at a Glance</em>', support: 'Your names and every day you’ve shared, one wrist raise away.', capture: '01-us' },
+  '02': { headline: 'Thinking of You, <em>in One Tap</em>', support: 'A tap, or a double tap, lets them know you’re thinking of them.', capture: '06-thinking-of-you-sent' },
+  '03': { headline: 'Send a Little Love, <em>From Your Wrist</em>', support: 'Pick a ready-made note and it lands in Love notes on their iPhone.', capture: '04-send-a-note', phone: 'notes' },
+  '04': { headline: 'What’s Next, <em>Counted Down</em>', support: 'The next anniversary or birthday, and your next date.', capture: '02-coming-up' },
+  '05': { headline: 'Today’s Question, <em>at a Glance</em>', support: 'See when they’ve answered, then answer on your iPhone.', capture: '03-today' },
+  '06': { headline: 'Never Miss <em>the Day</em>', support: 'On your anniversary or a birthday, your watch says so first.', capture: '07-anniversary-day' },
+};
+const shot = SHOTS[new URLSearchParams(location.search).get('id') ?? '01'];
+glow(50, 22, 120);
+mark({ y: 6.2, size: 3.6 });
+text({ y: 13.5, headline: shot.headline, headlineSize: 7.4, support: shot.support, supportSize: 3.6, gap: 2.2 });
+if (shot.phone) {
+  // The iPhone on the right, the watch in front of its lower left, as Pawfetti's "Log It From Your Wrist".
+  const width = 60;
+  device('iphone', shot.phone, { x: 62, y: 60, width, z: 1 });
+  watch(shot.capture, { x: 27, y: 140, width: 40 });
+} else {
+  watch(shot.capture, { y: 58, width: 66 });
+}
+ready();
+</script>
+</body>
+</html>

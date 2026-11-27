@@ -1,0 +1,81 @@
+/*
+ * EverUs store artwork. 1rem is 1% of the canvas width (set on html), so one layout renders natively at every export
+ * size of its aspect ratio. Colours are the app's light theme (src/constants/theme.ts): ivory paper, burgundy, dusty
+ * rose, charcoal ink. Type is the app's own: Playfair Display headlines, Inter lines (bundled in assets/fonts, so
+ * rendering needs no network). Editorial and calm, per the design brief: no pink gradients, no heart confetti.
+ */
+@font-face { font-family: 'Playfair Display'; font-weight: 700; src: url('../../../../fonts/PlayfairDisplay_700Bold.ttf'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 600; src: url('../../../../fonts/PlayfairDisplay_600SemiBold.ttf'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 400; font-style: italic; src: url('../../../../fonts/PlayfairDisplay_400Regular_Italic.ttf'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../../../../fonts/Inter_500Medium.ttf'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../../../../fonts/Inter_600SemiBold.ttf'); }
+
+:root {
+  --paper: #faf7f2;
+  --burgundy: #713b4c;
+  --rose: #b85c78;
+  --dusty: #d69aa9;
+  --blush: #f3e3e6;
+  --ink: #2b2329;
+  --ink-soft: #6b5f66;
+}
+html { font-size: 1vw; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+}
+/* A soft blush light behind the headline, like the onboarding's halo. */
+.glow { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(214, 154, 169, 0.16), rgba(214, 154, 169, 0) 100%); }
+
+.mark { position: absolute; display: flex; align-items: center; gap: 0.32em; font-family: 'Playfair Display', serif; font-weight: 600; color: var(--burgundy); letter-spacing: -0.01em; }
+.mark img { height: 1.05em; width: auto; display: block; }
+.headline { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.08; margin: 0; color: var(--ink); text-wrap: balance; }
+.headline em { font-style: italic; font-weight: 400; color: var(--burgundy); }
+.support { font-weight: 500; line-height: 1.34; margin: 0; color: var(--ink-soft); text-wrap: balance; }
+.abs { position: absolute; }
+
+/* iPhone 18 Pro Max proportions: bezel 3.3% of the width each side, screen corners 12.5% of the screen width, the
+   Dynamic Island 27% × 8% of it. */
+.device {
+  position: absolute;
+  width: var(--dw);
+  padding: calc(var(--dw) * 0.033);
+  border-radius: calc(var(--dw) * 0.155);
+  background: #141114;
+  box-shadow:
+    0 0 0 calc(var(--dw) * 0.006) #d8d0d2,
+    0 0 0 calc(var(--dw) * 0.011) #9d9196,
+    0 calc(var(--dw) * 0.06) calc(var(--dw) * 0.16) rgba(74, 30, 44, 0.28),
+    0 calc(var(--dw) * 0.015) calc(var(--dw) * 0.04) rgba(74, 30, 44, 0.22);
+}
+.device .screen { position: relative; overflow: hidden; border-radius: calc(var(--dw) * 0.125); background: var(--paper); }
+.device .screen img { display: block; width: 100%; height: auto; }
+.device .island { position: absolute; left: 50%; top: calc(var(--dw) * 0.058); width: calc(var(--dw) * 0.27); height: calc(var(--dw) * 0.08); transform: translateX(-50%); border-radius: 999px; background: #000; }
+
+/* iPad: even bezel of 2.2% of the width, screen corners 3.7%, a front camera dot. */
+.ipad { position: absolute; width: var(--dw); padding: calc(var(--dw) * 0.022); border-radius: calc(var(--dw) * 0.058); background: #141114;
+  box-shadow: 0 0 0 calc(var(--dw) * 0.005) #d8d0d2, 0 0 0 calc(var(--dw) * 0.009) #9d9196,
+    0 calc(var(--dw) * 0.05) calc(var(--dw) * 0.13) rgba(74, 30, 44, 0.26), 0 calc(var(--dw) * 0.012) calc(var(--dw) * 0.035) rgba(74, 30, 44, 0.2); }
+.ipad .screen { position: relative; overflow: hidden; border-radius: calc(var(--dw) * 0.037); background: var(--paper); }
+.ipad .screen img { display: block; width: 100%; height: auto; }
+.ipad .camera { position: absolute; left: 50%; top: calc(var(--dw) * 0.0075); width: calc(var(--dw) * 0.0085); height: calc(var(--dw) * 0.0085); transform: translateX(-50%); border-radius: 50%; background: #2a2428; }
+
+/* The iPhone Duo opened flat: its inner display, slim bezel, no Dynamic Island. */
+.duo { position: absolute; width: var(--dw); padding: calc(var(--dw) * 0.013); border-radius: calc(var(--dw) * 0.05); background: #141114;
+  box-shadow: 0 0 0 calc(var(--dw) * 0.004) #d8d0d2, 0 0 0 calc(var(--dw) * 0.008) #9d9196, 0 calc(var(--dw) * 0.04) calc(var(--dw) * 0.1) rgba(74, 30, 44, 0.26), 0 calc(var(--dw) * 0.01) calc(var(--dw) * 0.03) rgba(74, 30, 44, 0.2); }
+.duo .screen { overflow: hidden; border-radius: calc(var(--dw) * 0.037); background: var(--paper); }
+.duo .screen img { display: block; width: 100%; height: auto; }
+
+/* A real card from a capture, shown larger: the image is placed so the card fills the box. */
+.callout { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 1.6rem 4rem rgba(74, 30, 44, 0.22), 0 0.4rem 1rem rgba(74, 30, 44, 0.14); }
+.callout img { position: absolute; display: block; max-width: none; }
+
+.evy { position: absolute; filter: drop-shadow(0 1.2rem 2.4rem rgba(74, 30, 44, 0.22)); }

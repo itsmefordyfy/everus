@@ -1,0 +1,30 @@
+/** Every word the notifications center says (English only). Plain data, so the feed logic stays pure. */
+export const ACTIVITY_STRINGS = {
+  title: 'Notifications',
+  bell: 'Notifications',
+  bellUnread: (count: number) => `Notifications, ${count} new`,
+  comingUp: 'Coming up',
+  recent: 'Recent',
+  allMilestones: 'All milestones',
+  markedRead: 'Everything here is marked as seen when you leave.',
+  new: 'New',
+  empty: { title: 'Nothing new yet', message: 'Notes, pulses, new memories and plans from your partner will land here, along with what’s coming up.' },
+  solo: 'Connect with your partner and what they share shows up here.',
+  feed: {
+    note: (name: string) => `${name} sent you a love note`,
+    goodMorning: (name: string) => `${name} sent you a good-morning note`,
+    goodNight: (name: string) => `${name} sent you a good-night note`,
+    pulse: (name: string) => `${name} is thinking of you`,
+    reaction: (name: string, emoji: string) => `${name} reacted ${emoji} to your note`,
+    memory: (name: string, title: string) => `${name} added a memory: ${title}`,
+    plan: (name: string, title: string) => `${name} added a plan: ${title}`,
+    capsule: (title: string) => `A time capsule is ready to open: ${title}`,
+    question: (name: string) => `${name} answered today’s question`,
+  },
+  ago: {
+    now: 'Just now',
+    minutes: (n: number) => `${n} min ago`,
+    hours: (n: number) => `${n} h ago`,
+    yesterday: 'Yesterday',
+  },
+} as const;

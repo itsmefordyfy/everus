@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- App Store creative assets (iOS 27+): the product page header and the search results artwork.
+       promo.html?id=header-21x9                  3840 × 1646
+       promo.html?id=universal-16x9               5244 × 2950 (header and search results, PNG only)
+       promo.html?id=search-3x2&message=story     3840 × 2560 or 1920 × 1280
+       promo.html?id=search-16x9&message=story    5244 × 2950
+       promo.html?id=subscription&plan=yearly     1024 × 1024 (an EverUs Pro plan's image; plan=monthly|yearly)
+     &guide=1 outlines the Art Safe Area. Every device crops these differently and only that box shows everywhere (from
+     Apple's templates, see the playbook's TESTING_CHECKLIST): 1646 × 661 at (1097, 493) of the 21:9 header, 1402 × 962 at
+     (1921, 660) of the 16:9 image, 2168 × 1030 at (836, 765) of the 3:2 search image. The idea (the words and Evy, and a
+     real screen in search) sits in the box; the memory prints are decoration that may be cut anywhere. -->
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* A memory as a print: the demo couple's photos (Unsplash License, assets/demo/credits.json) in a white frame. */
+  .print { position: absolute; background: #fff; box-shadow: 0 1.2rem 2.8rem rgba(74, 30, 44, 0.2), 0 0.25rem 0.7rem rgba(74, 30, 44, 0.14); }
+  .print img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .guide { position: absolute; border: 0.25rem dashed #e0245e; z-index: 50; pointer-events: none; }
+</style>
+<script>window.CAPTURE_W = 1320; window.CAPTURE_H = 2868;</script>
+<script src="kit.js"></script>
+</head>
+<body>
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get('id') ?? 'header-21x9';
+const message = params.get('message') ?? 'story';
+const H = canvasHeight();
+
+// The Art Safe Area of each shape, in rem (1rem = 1% of the width).
+const SAFE = {
+  wide: { x: 28.57, y: 12.84, w: 42.86, h: 17.21 },
+  universal: { x: 36.63, y: 12.59, w: 26.74, h: 18.34 },
+  search: { x: 21.77, y: 19.92, w: 56.46, h: 26.82 },
+};
+const guide = (box) => params.get('guide') && el('div', 'guide', { left: `${box.x}rem`, top: `${box.y}rem`, width: `${box.w}rem`, height: `${box.h}rem` });
+
+/** Evy's poses are 363 × 640 at most: never drawn taller than the art's own pixels. */
+const EVY_MAX = (640 * 100) / window.innerWidth;
+const evyHeight = (wanted) => Math.min(wanted, EVY_MAX);
+const evyWidth = (height) => (height * 363) / 640;
+
+/** The demo couple (Mia and Leo, drawn for the art), leaning together behind the screen: `width` rem wide, centred on x, bottom edge at y. */
+function couple({ x, bottom, width, z = 2 }) {
+  const height = (width * 450) / 900;
+  const node = el('img', 'couple', { left: `${x - width / 2}rem`, top: `${bottom - height}rem`, width: `${width}rem`, height: `${height}rem`, zIndex: z, position: 'absolute', WebkitMaskImage: 'linear-gradient(to bottom, #000 62%, transparent 100%)', maskImage: 'linear-gradient(to bottom, #000 62%, transparent 100%)' });
+  node.src = '../art/couple.svg';
+  return node;
+}
+
+/** A memory print, `size` rem wide, its top-left at (x, y). */
+function print(name, { x, y, size, rotate = 0, z = 2 }) {
+  const pad = size * 0.045;
+  const node = el('div', 'print', { left: `${x}rem`, top: `${y}rem`, width: `${size}rem`, padding: `${pad}rem ${pad}rem ${pad * 3.2}rem`, borderRadius: `${size * 0.035}rem`, zIndex: z, transform: rotate ? `rotate(${rotate}deg)` : '' });
+  node.innerHTML = `<img src="../art/photos/${name}.jpg" alt="" style="border-radius:${size * 0.018}rem">`;
+  return node;
+}
+
+/** The right edge of the widest rendered line of a text block, minus its left edge, in rem (wrapped text leaves its column wider than its lines). */
+const contentWidth = (node) => {
+  const unit = window.innerWidth / 100;
+  const left = node.getBoundingClientRect().left;
+  let right = left;
+  for (const part of node.querySelectorAll('h1, p')) {
+    const range = document.createRange();
+    range.selectNodeContents(part);
+    for (const r of range.getClientRects()) right = Math.max(right, r.right);
+  }
+  return (right - left) / unit;
+};
+/** Words and Evy as one group, centred in the safe box with `gap` rem between them (owner, 2026-11-25: no gap between Evy and the title). */
+async function wordsAndEvy({ box, markSize, markY, textY, textWidth, headlineSize, supportSize, gap, evyWanted, evyBottom, support = LINE }) {
+  await document.fonts.ready;
+  const m = mark({ x: 0, y: markY, size: markSize, align: 'left' });
+  const t = text({ x: 0, y: textY, width: textWidth, align: 'left', headline: HEADLINE, headlineSize, support, supportSize, gap: 0.9 });
+  const tw = contentWidth(t);
+  const eh = evyHeight(evyWanted);
+  const ew = evyWidth(eh);
+  const left = box.x + (box.w - (tw + gap + ew)) / 2;
+  m.style.left = `${left}rem`; t.style.left = `${left}rem`;
+  evy('hero', { x: left + tw + gap, y: evyBottom - eh, height: eh });
+}
+
+const HEADLINE = 'Your story, <em>kept together.</em>';
+const LINE = 'Memories, milestones and a question a day, just for the two of you.';
+
+/** 21:9: the words and Evy in the safe box; prints of their memories on both sides. */
+async function headerWide() {
+  const box = SAFE.wide;
+  glow(50, 20, 70);
+  print('cover-bench-sunset', { x: 3.5, y: 6, size: 15, rotate: -6 });
+  print('date-night-lights', { x: 14.5, y: 22, size: 11.5, rotate: 5, z: 3 });
+  print('santorini', { x: 79, y: 5, size: 16, rotate: 6 });
+  print('autumn-park', { x: 74.5, y: 23.5, size: 11, rotate: -5, z: 3 });
+  print('balloon-ride', { x: 90, y: 26, size: 8.5, rotate: 8, z: 1 });
+  await wordsAndEvy({ box, markSize: 1.7, markY: box.y + 0.6, textY: box.y + 3.4, textWidth: 28, headlineSize: 3.3, supportSize: 1.2, gap: 2, evyWanted: 16, evyBottom: box.y + box.h - 0.3 });
+  guide(box);
+}
+
+/** 16:9 (header and search): the same idea in its smaller box, prints all round it. */
+async function universal() {
+  const box = SAFE.universal;
+  glow(50, 22, 70);
+  print('cover-bench-sunset', { x: 6, y: 9, size: 17, rotate: -6 });
+  print('date-night-lights', { x: 15, y: 33, size: 13, rotate: 5, z: 3 });
+  print('beach-sunset', { x: 3, y: 40, size: 10, rotate: -4, z: 1 });
+  print('santorini', { x: 72, y: 7, size: 18, rotate: 6 });
+  print('autumn-park', { x: 70, y: 32, size: 13, rotate: -5, z: 3 });
+  print('balloon-ride', { x: 86, y: 38, size: 10, rotate: 7, z: 1 });
+  // The words sit in the middle of the box's height, Evy right beside them.
+  await wordsAndEvy({ box, markSize: 1.4, markY: box.y + 3.6, textY: box.y + 6, textWidth: 17, headlineSize: 2.3, supportSize: 0.95, gap: 1.4, evyWanted: 15.5, evyBottom: box.y + box.h - 0.4 });
+  guide(box);
+}
+
+const MESSAGES = {
+  story: { headline: 'Your Story, <em>Kept Together</em>', support: 'Memories, milestones and the days you’ve shared, in one private place.', capture: 'home', pose: 'hero' },
+  question: { headline: 'One Question <em>a Day</em>', support: 'Answer apart, then see each other’s answers together.', capture: 'question-revealed', pose: 'question' },
+  notes: { headline: 'Love Notes, <em>Any Day</em>', support: 'Letters on lovely stationery, for the one you love.', capture: 'letter', pose: 'love-notes' },
+  evy: { headline: 'Meet Evy, <em>Your Companion</em>', support: 'Date ideas and the right words, whenever you want a hand.', capture: 'evy', pose: 'hero' },
+};
+
+/** One search-results message: the words, a real iPhone screen and Evy in the box (`tall` is 3:2, else 16:9). */
+function search(tall) {
+  const m = MESSAGES[message];
+  if (tall) {
+    const box = SAFE.search;
+    glow(50, 32, 90);
+    print('cover-bench-sunset', { x: 3, y: 4, size: 15, rotate: -6, z: 1 });
+    print('santorini', { x: 82, y: 4, size: 14.5, rotate: 6, z: 1 });
+    print('autumn-park', { x: 4, y: 50, size: 13, rotate: 5, z: 1 });
+    print('date-night-lights', { x: 83, y: 49, size: 13, rotate: -5, z: 1 });
+    mark({ x: box.x + 1, y: box.y + 3, size: 2, align: 'left' });
+    text({ x: box.x + 1, y: box.y + 6.5, width: 25, align: 'left', headline: m.headline, headlineSize: 3.5, support: m.support, supportSize: 1.45, gap: 1.1 });
+    const dw = 12.2;
+    const px = box.x + 37;
+    const withCouple = params.get('couple') !== '0';
+    if (withCouple) couple({ x: px + 14.5, bottom: box.y + box.h + 1.5, width: 30, z: 2 });
+    device('iphone', m.capture, { x: px, y: box.y + 0.6, width: dw, z: 3 });
+    const eh = evyHeight(withCouple ? 13 : 19);
+    if (withCouple) evy(m.pose, { x: px + 29.5 - evyWidth(eh), y: box.y + box.h - eh - 0.3, height: eh });
+    else evy(m.pose, { x: box.x + box.w - evyWidth(eh) - 0.6, y: box.y + box.h - eh - 0.5, height: eh });
+    guide(box);
+  } else {
+    const box = SAFE.universal;
+    glow(50, 22, 70);
+    print('cover-bench-sunset', { x: 6, y: 9, size: 17, rotate: -6, z: 1 });
+    print('date-night-lights', { x: 15, y: 33, size: 13, rotate: 5, z: 1 });
+    print('santorini', { x: 74, y: 8, size: 17, rotate: 6, z: 1 });
+    print('autumn-park', { x: 72, y: 33, size: 13, rotate: -5, z: 1 });
+    mark({ x: box.x + 0.5, y: box.y + 3, size: 1.3, align: 'left' });
+    text({ x: box.x + 0.5, y: box.y + 5.4, width: 15.5, align: 'left', headline: m.headline, headlineSize: 2.2, support: m.support, supportSize: 0.95, gap: 0.8 });
+    const px = box.x + box.w - 4.6;
+    const withCouple = params.get('couple') !== '0';
+    if (withCouple) couple({ x: px + 8, bottom: box.y + box.h + 1.2, width: 17, z: 2 });
+    device('iphone', m.capture, { x: px, y: box.y + 0.7, width: 7.9, z: 3 });
+    // Evy stands just outside the box, beside the phone: a cut on a small screen loses only her.
+    const eh = evyHeight(withCouple ? 8.5 : 13);
+    if (withCouple) evy(m.pose, { x: px + 15.5 - evyWidth(eh), y: box.y + box.h - eh, height: eh });
+    else evy(m.pose, { x: box.x + box.w + 0.4, y: box.y + box.h - eh, height: eh });
+    guide(box);
+  }
+}
+
+/**
+ * An EverUs Pro plan's image (1024 × 1024, App Store Connect's subscription image: win-back offers, offer codes, promotion),
+ * laid out like Pawfetti's, CarMind's and Ulamin's: the mark, a PRO pill, the plan and its length. No price (it changes by
+ * country). Monthly on the brand burgundy; Yearly on a deeper wine with a blush pill for the best-value plan.
+ */
+function subscription(plan) {
+  const yearly = plan === 'yearly';
+  document.body.style.background = yearly
+    ? 'radial-gradient(circle at 50% 10%, #5a2c3c 0%, #3f1f2b 52%, #2a141d 100%)'
+    : 'radial-gradient(circle at 50% 10%, #8a4b5e 0%, #713b4c 50%, #552c39 100%)';
+  // The mark in ivory: the SVG used as a mask, so its own burgundy fill doesn't matter.
+  const size = 38;
+  el('div', 'abs', { left: `${50 - (size * 1346) / 1094 / 2}rem`, top: '13rem', width: `${(size * 1346) / 1094}rem`, height: `${size}rem`, background: '#faf7f2',
+    WebkitMaskImage: 'url(../art/everus-mark.svg)', maskImage: 'url(../art/everus-mark.svg)', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center' });
+  const pill = el('div', 'abs', { left: '50%', transform: 'translateX(-50%)', top: '57rem', width: '22rem', height: '8.6rem', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontFamily: 'Inter', fontWeight: 600, fontSize: '4.4rem', letterSpacing: '0.12em', background: yearly ? '#f3d6dd' : '#faf7f2', color: yearly ? '#4b2532' : '#713b4c' });
+  pill.textContent = 'PRO';
+  const name = el('div', 'abs', { left: 0, right: 0, top: '68.5rem', textAlign: 'center', fontFamily: '\'Playfair Display\', serif', fontWeight: 700, fontSize: '11rem', lineHeight: 1, color: '#faf7f2' });
+  name.textContent = yearly ? 'Yearly' : 'Monthly';
+  const detail = el('div', 'abs', { left: 0, right: 0, top: '82.5rem', textAlign: 'center', fontFamily: 'Inter', fontWeight: 500, fontSize: '4.2rem', lineHeight: 1, color: yearly ? '#f3d6dd' : 'rgba(250, 247, 242, 0.84)' });
+  detail.textContent = yearly ? '12 months · best value' : '1 month';
+}
+
+(async () => {
+  if (id === 'subscription') subscription(params.get('plan') ?? 'monthly');
+  else if (id === 'header-21x9') await headerWide();
+  else if (id === 'universal-16x9') await universal();
+  else search(id === 'search-3x2');
+  ready();
+})();
+</script>
+</body>
+</html>

@@ -1,14 +1,10 @@
-/**
- * Learn more about light and dark modes:
- * https://docs.expo.dev/guides/color-schemes/
- */
-
-import { Colors } from '@/constants/theme';
+import { themeColors, type ThemeColors } from '@/constants/theme';
+import { useThemeSettings } from '@/constants/theme-settings';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export function useTheme() {
+/** The current mode's color tokens with the chosen accent laid over them (rose outside a ThemeSettingsProvider). */
+export function useTheme(): ThemeColors {
   const scheme = useColorScheme();
-  const theme = scheme === 'dark' ? 'dark' : 'light';
-
-  return Colors[theme];
+  const { accent } = useThemeSettings();
+  return themeColors(scheme, accent);
 }
